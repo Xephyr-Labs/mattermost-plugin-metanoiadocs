@@ -1,0 +1,22 @@
+{
+  "id": "com.metanoiadocs.mattermost",
+  "name": "MetanoiaDocs",
+  "description": "Open MetanoiaDocs pages beside a conversation, turn messages into tasks and pages, and get mentions as direct messages.",
+  "homepage_url": "https://github.com/Xephyr-Labs/metanoiadocs",
+  "version": "0.1.0",
+  "min_server_version": "11.7.0",
+  "server": {
+    "executables": {
+      "linux-amd64": "server/plugin-linux-amd64",
+      "linux-arm64": "server/plugin-linux-arm64"
+    }
+  },
+  "webapp": { "bundle_path": "webapp/main.js" },
+  "settings_schema": {
+    "header": "In MetanoiaDocs, open Settings > Team chat and enter this server's address followed by /plugins/com.metanoiadocs.mattermost, and the secret below.",
+    "settings": [
+      { "key": "DocsURL", "display_name": "MetanoiaDocs address:", "type": "text", "placeholder": "https://docs.example.com", "help_text": "The address people use to open MetanoiaDocs." },
+      { "key": "Secret", "display_name": "Secret:", "type": "generated", "help_text": "Copy this into MetanoiaDocs. Regenerating it disconnects everyone until MetanoiaDocs has the new one.", "secret": true }
+    ]
+  }
+}
